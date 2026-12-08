@@ -435,13 +435,13 @@ ${line(a('https://' + S.website, S.website, true))}
 
 // Each question opens the same reply with all seven questions ready to answer.
 const QUESTIONS = [
-  'What dose are you currently taking, and when was your last dose increase?',
+  'What is your current dose (# of units), and when was your last dose increase?',
   'Have you missed any doses recently?',
-  'Have you noticed any changes in your appetite, cravings, or how quickly you feel full?',
+  'Have you noticed any changes in your appetite/cravings?',
   'Have you experienced any side effects, such as nausea, vomiting, constipation, diarrhea, or abdominal discomfort?',
-  'How would you describe your typical daily eating habits, including snacks, beverages, and alcohol?',
-  'How often are you physically active, and how has your sleep been recently?',
-  'Have there been any recent changes to your other medications, health conditions, stress levels, or routine?'
+  'How would you describe your typical daily eating habits?',
+  'Are you getting any exercise during the week? How has your sleep been recently?',
+  'Have there been any recent new medications, health conditions, stress levels, or routine?'
 ];
 const TIPS = [
   ['Prioritize protein:', 'Include lean protein sources such as eggs, fish, chicken, Greek yogurt, beans, or tofu with meals.'],
@@ -476,9 +476,9 @@ function buildEmailBody(s, isImage = false) {
 <div style="font-size:18px;line-height:24px;font-weight:700;">Hi${s.name ? ', ' + esc(s.name) : ''}!</div>
 <p style="margin:16px 0 0;">Thank you for contacting us!</p>
 <p style="margin:16px 0 0;">We understand it can be frustrating when you’re taking medication but not seeing the weight loss you expected.</p>
-<p style="margin:14px 0 0;font-style:italic;color:${C.accentDark};">Everyone responds differently &amp; results vary between patient to patient.</p>
+<p style="margin:14px 0 0;font-style:italic;color:${C.accentDark};">Everyone responds differently &amp; results vary between patient to patient. No worries - we are here to help you!</p>
 </td></tr>
-${heading('To help me better understand your progress, could you please let me know:')}
+${heading('To help us better understand your progress, please let us know:')}
 ${panel(questionRows)}
 ${isImage ? `<tr><td style="padding:10px 30px 0;font-family:${F};font-size:12px;line-height:18px;color:${C.muted};">Please email your answers to ${esc(CONFIG.signature.email)}.</td></tr>` : `<tr><td style="height:18px;font-size:0;line-height:18px;">&nbsp;</td></tr>${button(href, 'Click here to reply', false)}`}
 ${heading('In the meantime, here are a few tips that may help support your progress:').replace('here are a few tips', '<span style="background-color:#fff2bd;">here are a few tips</span>')}
